@@ -1,0 +1,3162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House Of Aabha - Accounts Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #FFD700; /* Yellow */
+            --secondary: #000000; /* Black */
+            --accent: #333333; /* Dark gray for accents */
+            --text: #FFFFFF; /* White text */
+            --text-dark: #000000; /* Black text */
+            --card-bg: #1a1a1a; /* Card background */
+            --hover: #2a2a2a; /* Hover state */
+            --success: #4CAF50; /* Success color */
+            --danger: #f44336; /* Danger color */
+            --warning: #FF9800; /* Warning color */
+            --border-color: #444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--secondary);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--primary);
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+            color: var(--primary);
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--primary);
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            color: var(--text);
+            padding: 12px 24px;
+            cursor: pointer;
+            border-radius: 5px 5px 0 0;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .tab-btn.active {
+            background-color: var(--primary);
+            color: var(--text-dark);
+        }
+
+        .tab-btn:hover:not(.active) {
+            background-color: var(--hover);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--accent);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--primary);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            color: var(--primary);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .form-col {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid var(--accent);
+            background-color: var(--secondary);
+            color: var(--text);
+            font-size: 1rem;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--text-dark);
+        }
+
+        .btn-primary:hover {
+            background-color: #e6c200;
+        }
+
+        .btn-secondary {
+            background-color: var(--accent);
+            color: var(--text);
+        }
+
+        .btn-secondary:hover {
+            background-color: #444444;
+        }
+
+        .btn-danger {
+            background-color: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #d32f2f;
+        }
+
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #388E3C;
+        }
+
+        .btn-warning {
+            background-color: var(--warning);
+            color: var(--text-dark);
+        }
+
+        .btn-warning:hover {
+            background-color: #e68a00;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--accent);
+        }
+
+        th {
+            background-color: var(--accent);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* FIX 1: Remove alternating row colors for readability */
+        tr {
+            background-color: var(--card-bg);
+            color: var(--text);
+        }
+        
+        tr:hover {
+            background-color: var(--hover);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .action-btn {
+            padding: 6px 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: var(--card-bg);
+            width: 90%;
+            max-width: 800px;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 1px solid var(--primary);
+            position: relative;
+            z-index: 1001; /* Default z-index for modals */
+        }
+        
+        /* FIX 4: Z-index fix for bill modal */
+        #billModal .modal-content {
+            z-index: 1003; 
+        }
+        #vendorHistoryModal .modal-content {
+            z-index: 1002;
+        }
+        #stockReportModal .modal-content {
+            z-index: 1003;
+            max-width: 950px;
+        }
+         #adjustmentModal .modal-content {
+            z-index: 1004; /* Highest z-index for small modal */
+            max-width: 500px;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--primary);
+        }
+
+        .modal-title {
+            font-size: 1.4rem;
+            color: var(--primary);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text);
+            cursor: pointer;
+        }
+
+        .search-filter {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .filter-options {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .custom-date-range {
+            display: none;
+            margin-top: 10px;
+            padding: 10px;
+            background-color: var(--secondary);
+            border-radius: 5px;
+            width: 100%;
+        }
+
+        /* FIX 1: Bill Template color fix */
+        .bill-template {
+            background-color: white;
+            color: var(--text-dark);
+            padding: 30px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        .bill-template th, .bill-template td {
+            color: var(--text-dark);
+            border-bottom: 1px solid #ccc;
+        }
+        .bill-template th {
+            background-color: #eee;
+        }
+        /* Remove alternating colors */
+        .bill-template tr {
+             background-color: white !important;
+        }
+        .bill-template tr:hover {
+            background-color: #f9f9f9 !important;
+        }
+
+        .bill-header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 15px;
+        }
+
+        .bill-details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .bill-items {
+            width: 100%;
+            margin: 20px 0;
+        }
+
+        .bill-summary {
+            margin-top: 20px;
+            text-align: right;
+        }
+
+        .bill-total {
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-top: 20px;
+            padding-top: 10px;
+            border-top: 2px solid var(--primary);
+        }
+
+        .item-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+            align-items: flex-end;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+        }
+
+        .item-row > div {
+            flex: 1;
+        }
+
+        .remove-item {
+            background-color: var(--danger);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 10px;
+            cursor: pointer;
+            height: 40px;
+        }
+
+        .charges-row {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .charges-row > div {
+            flex: 1;
+        }
+
+        .category-field {
+            display: flex;
+            gap: 10px;
+        }
+
+        .category-field select {
+            flex: 1;
+        }
+
+        .category-list {
+            margin-top: 15px;
+        }
+
+        .category-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            background-color: var(--secondary);
+            border-radius: 5px;
+            margin-bottom: 8px;
+        }
+
+        .unit-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            background-color: var(--secondary);
+            border-radius: 5px;
+            margin-bottom: 8px;
+        }
+
+        .doc-link {
+            color: var(--primary);
+            text-decoration: none;
+            word-break: break-all;
+        }
+
+        .doc-link:hover {
+            text-decoration: underline;
+        }
+
+        .adjustment-buttons {
+            display: flex;
+            gap: 5px;
+        }
+        .adjustment-btn {
+            padding: 5px 8px;
+            font-size: 0.75rem;
+        }
+
+        .category-section {
+            margin-bottom: 30px;
+        }
+
+        .category-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 10px;
+            background-color: var(--accent);
+            border-radius: 5px;
+        }
+
+        .category-title {
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+
+        .unit-field {
+            display: flex;
+            gap: 10px;
+        }
+
+        .unit-field select {
+            flex: 1;
+        }
+        
+        /* Material Logs Styling */
+        .material-log-group {
+            background-color: var(--secondary);
+            border: 1px solid var(--accent);
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+        .material-log-header {
+            padding: 10px 15px;
+            background-color: var(--accent);
+            font-weight: bold;
+            color: var(--primary);
+        }
+        .material-log-details {
+            padding: 10px;
+        }
+        .material-log-summary {
+            padding: 10px 15px;
+            background-color: var(--accent);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            flex-wrap: wrap;
+        }
+         .material-log-summary > div {
+            margin: 5px 10px;
+         }
+
+        @media (max-width: 768px) {
+            .form-row, .charges-row, .category-field, .unit-field, .search-filter, .filter-options {
+                flex-direction: column;
+            }
+            
+            .form-col {
+                width: 100%;
+            }
+            
+            .item-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .bill-details {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-candle-holder"></i>
+                <h1>House Of Aabha</h1>
+            </div>
+            <div class="actions">
+                <button class="btn btn-primary" id="exportData">
+                    <i class="fas fa-file-export"></i> Export Data
+                </button>
+                <button class="btn btn-secondary" id="importData">
+                    <i class="fas fa-file-import"></i> Import Data
+                </button>
+            </div>
+        </header>
+
+        <div class="nav-tabs">
+            <button class="tab-btn active" data-tab="purchase">Purchase Directory</button>
+            <button class="tab-btn" data-tab="vendor">Vendor List</button>
+            <button class="tab-btn" data-tab="inventory">Material Inventory</button>
+            <!-- NEW TAB: Material Logs -->
+            <button class="tab-btn" data-tab="materialLogs">Material Logs</button>
+            <button class="tab-btn" data-tab="production">Production Directory</button>
+        </div>
+
+        <!-- Purchase Directory Tab -->
+        <div class="tab-content active" id="purchase">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Add New Purchase</h2>
+                </div>
+                <form id="purchaseForm">
+                    <input type="hidden" id="purchaseId">
+                    <div class="form-row">
+                        <div class="form-col">
+                            <label for="purchaseDate">Purchase Date</label>
+                            <input type="date" id="purchaseDate" required>
+                        </div>
+                        <div class="form-col">
+                            <label for="vendorSelect">Vendor Details</label>
+                            <div style="display: flex; gap: 10px;">
+                                <select id="vendorSelect" required>
+                                    <option value="">Select Vendor</option>
+                                </select>
+                                <button type="button" class="btn btn-secondary" id="addVendorBtn">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-col">
+                            <label for="orderId">Purchase Order ID</label>
+                            <input type="text" id="orderId" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="docLink">Purchase Doc Link (Google Drive/URL) - Optional</label>
+                        <input type="url" id="docLink" placeholder="https://drive.google.com/...">
+                    </div>
+
+                    <div class="card-header">
+                        <h3 class="card-title" style="font-size: 1.2rem; border-bottom: none;">Materials</h3>
+                    </div>
+                    
+                    <div id="itemsContainer">
+                        <!-- Material Rows will be added here -->
+                    </div>
+                    
+                    <div style="margin-top: 15px;">
+                        <button type="button" class="btn btn-secondary" id="addItemBtn">
+                            <i class="fas fa-plus"></i> Add Material Row
+                        </button>
+                    </div>
+                    
+                    <div class="charges-row">
+                        <div>
+                            <label for="taxes">Taxes & Charges (₹)</label>
+                            <input type="number" id="taxes" step="0.01" value="0">
+                        </div>
+                        <div>
+                            <label for="shipping">Shipping Charges (₹)</label>
+                            <input type="number" id="shipping" step="0.01" value="0">
+                        </div>
+                        <div>
+                            <label>Grand Total (₹)</label>
+                            <input type="text" id="grandTotal" readonly>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 20px; text-align: right;">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Save Purchase Bill
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Purchase Log</h2>
+                    <!-- FIX 2: Search and Filter System -->
+                    <div class="search-filter">
+                        <div class="search-box">
+                            <input type="text" id="purchaseSearch" placeholder="Search by Order ID, Vendor, Material, or Total">
+                        </div>
+                        <div class="filter-options">
+                            <select id="dateRange">
+                                <option value="all">All Dates</option>
+                                <option value="today">Today</option>
+                                <option value="week">This Week</option>
+                                <option value="month">This Month</option>
+                                <option value="year">This Year</option>
+                                <option value="custom">Custom Range</option>
+                            </select>
+                            <select id="sortPurchase">
+                                <option value="newest">Newest First</option>
+                                <option value="oldest">Oldest First</option>
+                                <option value="low-high">Value: Low to High</option>
+                                <option value="high-low">Value: High to Low</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="custom-date-range" id="customDateRange">
+                        <div class="form-row">
+                            <div class="form-col">
+                                <label for="startDate">Start Date</label>
+                                <input type="date" id="startDate">
+                            </div>
+                            <div class="form-col">
+                                <label for="endDate">End Date</label>
+                                <input type="date" id="endDate">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table id="purchaseTable">
+                        <thead>
+                            <tr>
+                                <th>Purchase Date</th>
+                                <th>Vendor Name</th>
+                                <th>Order ID</th>
+                                <th>Materials</th>
+                                <th>Grand Total</th>
+                                <th>Purchase Docs</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="purchaseTableBody">
+                            <!-- Purchase data will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vendor List Tab -->
+        <div class="tab-content" id="vendor">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Vendor List</h2>
+                </div>
+                <div class="table-responsive">
+                    <table id="vendorTable">
+                        <thead>
+                            <tr>
+                                <th>Vendor Name</th>
+                                <th>Phone</th>
+                                <th>Email</th>
+                                <th>Total Bills</th>
+                                <th>Total Amount</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="vendorTableBody">
+                            <!-- Vendor data will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Material Inventory Tab -->
+        <div class="tab-content" id="inventory">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Material Inventory</h2>
+                    <div class="search-filter">
+                        <div class="search-box">
+                            <input type="text" id="inventorySearch" placeholder="Search by Material Name or Order ID">
+                        </div>
+                        <div class="filter-options">
+                            <select id="categoryFilter">
+                                <option value="all">All Categories</option>
+                            </select>
+                            <select id="subcategoryFilter">
+                                <option value="all">All Subcategories</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="inventoryContent">
+                    <!-- Inventory content will be populated here by category -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- NEW TAB: Material Logs -->
+        <div class="tab-content" id="materialLogs">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Material Logs</h2>
+                    <!-- FIX 6: Search and Filter System -->
+                    <div class="search-filter">
+                        <div class="search-box">
+                            <input type="text" id="materialLogSearch" placeholder="Search by Order ID, Material, or Value">
+                        </div>
+                        <div class="filter-options">
+                            <select id="materialLogDateRange">
+                                <option value="all">All Dates</option>
+                                <option value="today">Today</option>
+                                <option value="week">This Week</option>
+                                <option value="month">This Month</option>
+                                <option value="year">This Year</option>
+                                <option value="custom">Custom Range</option>
+                            </select>
+                            <select id="materialLogSort">
+                                <option value="newest">Newest First</option>
+                                <option value="oldest">Oldest First</option>
+                                <option value="low-high">Value: Low to High</option>
+                                <option value="high-low">Value: High to Low</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="custom-date-range" id="materialLogCustomDateRange">
+                        <div class="form-row">
+                            <div class="form-col">
+                                <label for="materialLogStartDate">Start Date</label>
+                                <input type="date" id="materialLogStartDate">
+                            </div>
+                            <div class="form-col">
+                                <label for="materialLogEndDate">End Date</label>
+                                <input type="date" id="materialLogEndDate">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="materialLogContent">
+                    <!-- Material logs will be populated here -->
+                </div>
+                
+                <div class="card-header" style="margin-top: 20px; justify-content: flex-end;">
+                    <h3 class="card-title">Total Material Purchase Expense: <span id="totalMaterialExpense">₹0.00</span></h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Production Directory Tab -->
+        <div class="tab-content" id="production">
+            <div class="production-buttons" style="text-align: right; margin-bottom: 20px;">
+                <button class="btn btn-primary" id="createProductBtn">
+                    <i class="fas fa-plus"></i> Create Product
+                </button>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Production Log</h2>
+                    <!-- FIX 8: Search and Filter System -->
+                    <div class="search-filter">
+                        <div class="search-box">
+                            <input type="text" id="productionSearch" placeholder="Search by Product Name, ID, Serial #, or Cost">
+                        </div>
+                        <div class="filter-options">
+                            <select id="productionDateRange">
+                                <option value="all">All Dates</option>
+                                <option value="today">Today</option>
+                                <option value="week">This Week</option>
+                                <option value="month">This Month</option>
+                                <option value="year">This Year</option>
+                                <option value="custom">Custom Range</option>
+                            </select>
+                            <select id="sortProduction">
+                                <option value="newest">Newest First</option>
+                                <option value="oldest">Oldest First</option>
+                                <option value="cost-high-low">Cost: High to Low</option>
+                                <option value="cost-low-high">Cost: Low to High</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="custom-date-range" id="productionCustomDateRange">
+                        <div class="form-row">
+                            <div class="form-col">
+                                <label for="productionStartDate">Start Date</label>
+                                <input type="date" id="productionStartDate">
+                            </div>
+                            <div class="form-col">
+                                <label for="productionEndDate">End Date</label>
+                                <input type="date" id="productionEndDate">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table id="productionTable">
+                        <thead>
+                            <tr>
+                                <th>Prod. Date</th>
+                                <th>Product Category</th> <!-- FIX 8: New Column -->
+                                <th>Product ID</th>
+                                <th>Product Name</th>
+                                <th>Prod. Cost</th>
+                                <th>Quantity</th>
+                                <th>Unit Cost</th>
+                                <th>Serial Nos</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productionTableBody">
+                            <!-- Production data will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vendor Modal -->
+    <div class="modal" id="vendorModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="vendorModalTitle">Add New Vendor</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <form id="vendorForm">
+                <input type="hidden" id="vendorId">
+                <div class="form-group">
+                    <label for="vendorName">Vendor Name</label>
+                    <input type="text" id="vendorName" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-col">
+                        <label for="vendorPhone">Phone Number</label>
+                        <input type="tel" id="vendorPhone" required>
+                    </div>
+                    <div class="form-col">
+                        <label for="vendorEmail">Email ID</label>
+                        <input type="email" id="vendorEmail">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="vendorWebsite">Website Link</label>
+                    <input type="url" id="vendorWebsite">
+                </div>
+                <div class="form-group">
+                    <label for="vendorAddress">Address</label>
+                    <textarea id="vendorAddress" rows="3"></textarea>
+                </div>
+                <div style="text-align: right; margin-top: 20px;">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Save Vendor
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Bill View Modal -->
+    <div class="modal" id="billModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Purchase Bill Details</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div id="billModalContent">
+                <!-- Bill details will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Vendor History Modal -->
+    <div class="modal" id="vendorHistoryModal">
+        <div class="modal-content" style="max-width: 900px;">
+            <div class="modal-header">
+                <h3 class="modal-title">Vendor Purchase History</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <!-- FIX 3: Search and Filter System for Vendor History -->
+            <div class="search-filter">
+                <div class="search-box">
+                    <input type="text" id="vendorHistorySearch" placeholder="Search by Order ID or Material">
+                </div>
+                <div class="filter-options">
+                    <select id="vendorHistoryDateRange">
+                        <option value="all">All Dates</option>
+                        <option value="today">Today</option>
+                        <option value="week">This Week</option>
+                        <option value="month">This Month</option>
+                        <option value="year">This Year</option>
+                        <option value="custom">Custom Range</option>
+                    </select>
+                    <select id="vendorHistorySort">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                        <option value="low-high">Value: Low to High</option>
+                        <option value="high-low">Value: High to Low</option>
+                    </select>
+                </div>
+            </div>
+            <div class="custom-date-range" id="vendorHistoryCustomDateRange">
+                <div class="form-row">
+                    <div class="form-col">
+                        <label for="vendorHistoryStartDate">Start Date</label>
+                        <input type="date" id="vendorHistoryStartDate">
+                    </div>
+                    <div class="form-col">
+                        <label for="vendorHistoryEndDate">End Date</label>
+                        <input type="date" id="vendorHistoryEndDate">
+                    </div>
+                </div>
+            </div>
+            <div id="vendorHistoryContent">
+                <!-- Vendor history will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Category Management Modal -->
+    <div class="modal" id="categoryModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Manage Categories</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div>
+                <div class="form-group">
+                    <label for="newCategory">Add New Category</label>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="text" id="newCategory" placeholder="Enter category name">
+                        <button type="button" class="btn btn-primary" id="addCategoryBtn">
+                            <i class="fas fa-plus"></i> Add
+                        </button>
+                    </div>
+                </div>
+                <div class="category-list" id="categoryList">
+                    <!-- Categories will be listed here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Subcategory Management Modal -->
+    <div class="modal" id="subcategoryModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Manage Subcategories</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div>
+                 <div class="form-group">
+                    <label for="parentCategorySelect">Parent Category</label>
+                    <select id="parentCategorySelect"></select>
+                </div>
+                <div class="form-group">
+                    <label for="newSubcategory">Add New Subcategory</label>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="text" id="newSubcategory" placeholder="Enter subcategory name">
+                        <button type="button" class="btn btn-primary" id="addSubcategoryBtn">
+                            <i class="fas fa-plus"></i> Add
+                        </button>
+                    </div>
+                </div>
+                <div class="category-list" id="subcategoryList">
+                    <!-- Subcategories will be listed here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Unit Management Modal -->
+    <div class="modal" id="unitModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Manage Units</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div>
+                <div class="form-group">
+                    <label for="newUnit">Add New Unit</label>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="text" id="newUnit" placeholder="Enter unit name">
+                        <button type="button" class="btn btn-primary" id="addUnitBtn">
+                            <i class="fas fa-plus"></i> Add
+                        </button>
+                    </div>
+                </div>
+                <div class="category-list" id="unitList">
+                    <!-- Units will be listed here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FIX 7: Quantity Adjustment Modal -->
+    <div class="modal" id="adjustmentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Adjust Quantity</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <form id="adjustmentForm">
+                <div class="form-group">
+                    <label>Material</label>
+                    <p id="adjustmentMaterialName" style="font-weight: bold; color: var(--primary);"></p>
+                </div>
+                <div class="form-group">
+                    <label for="adjustmentType">Adjustment Type</label>
+                    <input type="text" id="adjustmentType" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="adjustmentQuantity">Quantity</label>
+                    <input type="number" id="adjustmentQuantity" step="0.01" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="adjustmentReason">Reason</label>
+                    <textarea id="adjustmentReason" rows="3" required placeholder="e.g., Stock count correction, Damaged goods"></textarea>
+                </div>
+                <input type="hidden" id="adjustmentMaterialId">
+                <div style="text-align: right; margin-top: 20px;">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Save Adjustment
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- FIX 7: Stock Report Modal -->
+    <div class="modal" id="stockReportModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Stock In & Out Report</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <h4 id="stockReportMaterialName" style="color: var(--primary);"></h4>
+            
+            <div class="search-filter" style="margin-top: 15px;">
+                 <div class="filter-options">
+                    <label for="stockReportReasonFilter">Filter by Reason:</label>
+                    <select id="stockReportReasonFilter">
+                        <option value="all">All Reasons</option>
+                        <option value="purchase">Purchase (Stock In)</option>
+                        <option value="production">Production (Stock Out)</option>
+                        <option value="production_return">Production Return (Stock In)</option>
+                        <option value="manual_add">Manual Add (Stock In)</option>
+                        <option value="manual_subtract">Manual Subtract (Stock Out)</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="table-responsive" style="margin-top: 15px;">
+                <table id="stockReportTable">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Stock In</th>
+                            <th>Stock Out</th>
+                            <th>Reason</th>
+                            <th>Reference</th>
+                            <th>Balance Qty</th>
+                        </tr>
+                    </thead>
+                    <tbody id="stockReportTableBody">
+                        <!-- Stock report will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Product Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-content" style="max-width: 900px;">
+            <div class="modal-header">
+                <h3 class="modal-title" id="productModalTitle">Create New Product</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <form id="productForm">
+                <input type="hidden" id="editingProductionId"> <!-- FIX 8: For editing -->
+                <div class="form-row">
+                    <div class="form-col">
+                        <label for="productionDate">Production Date</label>
+                        <input type="date" id="productionDate" required>
+                    </div>
+                    <div class="form-col">
+                        <label for="productCategory">Product Category</label>
+                        <div style="display: flex; gap: 10px;">
+                            <select id="productCategory" required>
+                                <option value="">Select Category</option>
+                            </select>
+                            <button type="button" class="btn btn-secondary" id="manageProductCategories">
+                                <i class="fas fa-cog"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-col">
+                        <label for="productName">Product Name</label>
+                        <input type="text" id="productName" required>
+                    </div>
+                    <div class="form-col">
+                        <label for="productId">Product ID</label>
+                        <input type="text" id="productId" placeholder="Auto-generated or selected">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="productImage">Product Image Drive Link (Optional)</label>
+                    <input type="url" id="productImage" placeholder="https://drive.google.com/...">
+                </div>
+                
+                <div class="card-header">
+                    <h3 class="card-title" style="font-size: 1.2rem; border-bottom: none;">Materials Used</h3>
+                </div>
+                
+                <div id="productionMaterialsContainer">
+                    <!-- Production material rows will be populated here -->
+                </div>
+                
+                <div style="margin-top: 15px;">
+                    <button type="button" class="btn btn-secondary" id="addProductionMaterialBtn">
+                        <i class="fas fa-plus"></i> Add Material
+                    </button>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-col">
+                        <label for="producedQuantity">Produced Quantity</label>
+                        <input type="number" id="producedQuantity" min="1" required>
+                    </div>
+                    <div class="form-col">
+                        <label for="totalProductionCost">Total Production Cost</label>
+                        <input type="text" id="totalProductionCost" readonly>
+                    </div>
+                    <div class="form-col">
+                        <label for="perUnitCost">Per Unit Production Cost</label>
+                        <input type="text" id="perUnitCost" readonly>
+                    </div>
+                </div>
+                
+                <div id="serialNumbersContainer" style="display: none;">
+                    <div class="form-group">
+                        <label>Generated Serial Numbers</label>
+                        <div class="serial-numbers" id="serialNumbers">
+                            <!-- Serial numbers will be displayed here -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 20px; text-align: right;">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Save Product
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Product Categories Modal -->
+    <div class="modal" id="productCategoryModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Manage Product Categories</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div>
+                <div class="form-group">
+                    <label for="newProductCategory">Add New Product Category</label>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="text" id="newProductCategory" placeholder="Enter category name">
+                        <button type="button" class="btn btn-primary" id="addProductCategoryBtn">
+                            <i class="fas fa-plus"></i> Add
+                        </button>
+                    </div>
+                </div>
+                <div class="category-list" id="productCategoryList">
+                    <!-- Product categories will be listed here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Production Details Modal -->
+    <div class="modal" id="productionDetailsModal">
+        <div class="modal-content" style="max-width: 800px;">
+            <div class="modal-header">
+                <h3 class="modal-title">Production Details</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div id="productionDetailsContent">
+                <!-- Production details will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- DATA STORAGE ---
+        let purchases = JSON.parse(localStorage.getItem('purchases')) || [];
+        let vendors = JSON.parse(localStorage.getItem('vendors')) || [];
+        // FIX 5: Updated categories. Subcategories are now nested.
+        let categories = JSON.parse(localStorage.getItem('categories')) || [
+            { id: "cat1", name: "Candle Rawmaterial", subcategories: ["Wax", "Wicks", "Fragrance"] },
+            { id: "cat2", name: "Candle Mold", subcategories: ["Silicon", "Metal"] },
+            { id: "cat3", name: "Packaging", subcategories: ["Boxes", "Labels"] }
+        ];
+        let units = JSON.parse(localStorage.getItem('units')) || ["GM", "PCs", "ML", "KG", "L", "Meter"];
+        // FIX 5: New rawMaterials data structure
+        let rawMaterials = JSON.parse(localStorage.getItem('rawMaterials')) || [];
+        let products = JSON.parse(localStorage.getItem('products')) || [];
+        let productCategories = JSON.parse(localStorage.getItem('productCategories')) || ["Candles", "Diffusers", "Wax Melts"];
+        
+        // --- GLOBAL STATE ---
+        let currentVendorId = null;
+        let currentPurchaseId = null;
+        let currentProductId = null;
+        let currentEditingMaterialId = null; // For adjustments
+        let currentVendorHistoryId = null; // For opening bill from history
+
+        // --- DOM Elements ---
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+        const purchaseForm = document.getElementById('purchaseForm');
+        const vendorForm = document.getElementById('vendorForm');
+        const vendorSelect = document.getElementById('vendorSelect');
+        const itemsContainer = document.getElementById('itemsContainer');
+        const addItemBtn = document.getElementById('addItemBtn');
+        const addVendorBtn = document.getElementById('addVendorBtn');
+        const purchaseTableBody = document.getElementById('purchaseTableBody');
+        const vendorTableBody = document.getElementById('vendorTableBody');
+        
+        // Modals
+        const vendorModal = document.getElementById('vendorModal');
+        const billModal = document.getElementById('billModal');
+        const vendorHistoryModal = document.getElementById('vendorHistoryModal');
+        const categoryModal = document.getElementById('categoryModal');
+        const subcategoryModal = document.getElementById('subcategoryModal');
+        const unitModal = document.getElementById('unitModal');
+        const adjustmentModal = document.getElementById('adjustmentModal');
+        const stockReportModal = document.getElementById('stockReportModal');
+        const productModal = document.getElementById('productModal');
+        const productCategoryModal = document.getElementById('productCategoryModal');
+        const productionDetailsModal = document.getElementById('productionDetailsModal');
+
+        const adjustmentForm = document.getElementById('adjustmentForm');
+        const closeBtns = document.querySelectorAll('.close-btn');
+        
+        // Purchase Log Filters (FIX 2)
+        const purchaseSearch = document.getElementById('purchaseSearch');
+        const dateRange = document.getElementById('dateRange');
+        const sortPurchase = document.getElementById('sortPurchase');
+        const customDateRange = document.getElementById('customDateRange');
+        const startDate = document.getElementById('startDate');
+        const endDate = document.getElementById('endDate');
+        
+        // Vendor History Filters (FIX 3)
+        const vendorHistorySearch = document.getElementById('vendorHistorySearch');
+        const vendorHistoryDateRange = document.getElementById('vendorHistoryDateRange');
+        const vendorHistorySort = document.getElementById('vendorHistorySort');
+        const vendorHistoryCustomDateRange = document.getElementById('vendorHistoryCustomDateRange');
+        const vendorHistoryStartDate = document.getElementById('vendorHistoryStartDate');
+        const vendorHistoryEndDate = document.getElementById('vendorHistoryEndDate');
+
+        // Material Logs Filters (FIX 6)
+        const materialLogSearch = document.getElementById('materialLogSearch');
+        const materialLogDateRange = document.getElementById('materialLogDateRange');
+        const materialLogSort = document.getElementById('materialLogSort');
+        const materialLogCustomDateRange = document.getElementById('materialLogCustomDateRange');
+        const materialLogStartDate = document.getElementById('materialLogStartDate');
+        const materialLogEndDate = document.getElementById('materialLogEndDate');
+        const materialLogContent = document.getElementById('materialLogContent');
+        const totalMaterialExpense = document.getElementById('totalMaterialExpense');
+
+        // Production Log Filters (FIX 8)
+        const productionSearch = document.getElementById('productionSearch');
+        const productionDateRange = document.getElementById('productionDateRange');
+        const sortProduction = document.getElementById('sortProduction');
+        const productionCustomDateRange = document.getElementById('productionCustomDateRange');
+        const productionStartDate = document.getElementById('productionStartDate');
+        const productionEndDate = document.getElementById('productionEndDate');
+        
+        const inventoryContent = document.getElementById('inventoryContent');
+        const inventorySearch = document.getElementById('inventorySearch');
+        const categoryFilter = document.getElementById('categoryFilter');
+        const subcategoryFilter = document.getElementById('subcategoryFilter');
+        const productionTableBody = document.getElementById('productionTableBody');
+        
+        // Production Modal
+        const productForm = document.getElementById('productForm');
+        const productionDate = document.getElementById('productionDate');
+        const productCategory = document.getElementById('productCategory');
+        const productName = document.getElementById('productName');
+        const productId = document.getElementById('productId');
+        const productImage = document.getElementById('productImage');
+        const productionMaterialsContainer = document.getElementById('productionMaterialsContainer');
+        const addProductionMaterialBtn = document.getElementById('addProductionMaterialBtn');
+        const producedQuantity = document.getElementById('producedQuantity');
+        const totalProductionCost = document.getElementById('totalProductionCost');
+        const perUnitCost = document.getElementById('perUnitCost');
+        const serialNumbersContainer = document.getElementById('serialNumbersContainer');
+        const serialNumbers = document.getElementById('serialNumbers');
+        const manageProductCategoriesBtn = document.getElementById('manageProductCategories');
+        const addProductCategoryBtn = document.getElementById('addProductCategoryBtn');
+        const newProductCategoryInput = document.getElementById('newProductCategory');
+        const productCategoryList = document.getElementById('productCategoryList');
+
+        // --- UTILITY FUNCTIONS ---
+        
+        function saveData() {
+            localStorage.setItem('purchases', JSON.stringify(purchases));
+            localStorage.setItem('vendors', JSON.stringify(vendors));
+            localStorage.setItem('categories', JSON.stringify(categories));
+            localStorage.setItem('units', JSON.stringify(units));
+            localStorage.setItem('rawMaterials', JSON.stringify(rawMaterials));
+            localStorage.setItem('products', JSON.stringify(products));
+            localStorage.setItem('productCategories', JSON.stringify(productCategories));
+        }
+        
+        function formatDate(dateString) {
+            if (!dateString) return 'N/A';
+            // Add time to parse correctly, otherwise it might be off by a day
+            const date = new Date(dateString + 'T00:00:00'); 
+            return date.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+        }
+        
+        function getVendorName(vendorId) {
+            const vendor = vendors.find(v => v.id === vendorId);
+            return vendor ? vendor.name : 'Unknown Vendor';
+        }
+        
+        // --- MODAL & UI CONTROLS ---
+
+        // Tab switching functionality
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tabId = btn.getAttribute('data-tab');
+                
+                tabBtns.forEach(b => b.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+                
+                btn.classList.add('active');
+                document.getElementById(tabId).classList.add('active');
+                
+                // Refresh views
+                if (tabId === 'inventory') populateInventoryView();
+                if (tabId === 'purchase') filterPurchaseLog();
+                if (tabId === 'vendor') populateVendorTable();
+                if (tabId === 'production') filterProductionLog();
+                if (tabId === 'materialLogs') filterMaterialLogs();
+            });
+        });
+
+        // Close modals
+        closeBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.currentTarget.closest('.modal').classList.remove('active');
+            });
+        });
+        
+        // Close modals when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target.classList.contains('modal')) {
+                e.target.classList.remove('active');
+            }
+        });
+        
+        // --- CATEGORY & UNIT MANAGEMENT ---
+
+        function populateCategoryDropdowns(selectedCategory = null) {
+            const dropdowns = document.querySelectorAll('.item-category, #categoryFilter, #parentCategorySelect, .production-material-category');
+            dropdowns.forEach(dropdown => {
+                const currentValue = selectedCategory || dropdown.value;
+                dropdown.innerHTML = '<option value="">Select Category</option>';
+                categories.forEach(cat => {
+                    dropdown.innerHTML += `<option value="${cat.id}">${cat.name}</option>`;
+                });
+                dropdown.value = currentValue;
+            });
+        }
+        
+        function populateSubcategoryDropdowns(parentDropdown, subDropdown, selectedSub = null) {
+            const parentCatId = parentDropdown.value;
+            const currentValue = selectedSub || subDropdown.value;
+            subDropdown.innerHTML = '<option value="">Select Subcategory</option>';
+            
+            if (parentCatId) {
+                const parentCat = categories.find(c => c.id === parentCatId);
+                if (parentCat) {
+                    parentCat.subcategories.forEach(sub => {
+                        subDropdown.innerHTML += `<option value="${sub}">${sub}</option>`;
+                    });
+                }
+            }
+            subDropdown.value = currentValue;
+        }
+
+        function populateUnitDropdowns(selectedUnit = null) {
+            const dropdowns = document.querySelectorAll('.item-unit');
+            dropdowns.forEach(dropdown => {
+                const currentValue = selectedUnit || dropdown.value;
+                dropdown.innerHTML = '<option value="">Select Unit</option>';
+                units.forEach(unit => {
+                    dropdown.innerHTML += `<option value="${unit}">${unit}</option>`;
+                });
+                dropdown.value = currentValue;
+            });
+        }
+        
+        // Dynamic subcategory population
+        document.body.addEventListener('change', (e) => {
+            if (e.target.classList.contains('item-category')) {
+                const itemRow = e.target.closest('.item-row');
+                const subDropdown = itemRow.querySelector('.item-subcategory');
+                populateSubcategoryDropdowns(e.target, subDropdown);
+            }
+            if (e.target.id === 'categoryFilter') {
+                populateSubcategoryDropdowns(categoryFilter, subcategoryFilter);
+            }
+            if (e.target.id === 'parentCategorySelect') {
+                 // Logic for subcategory management modal
+            }
+            if (e.target.classList.contains('production-material-category')) {
+                 const itemRow = e.target.closest('.item-row');
+                 const subDropdown = itemRow.querySelector('.production-material-subcategory');
+                 populateSubcategoryDropdowns(e.target, subDropdown);
+                 // After this, we must re-populate the materials
+                 populateProductionMaterialDropdown(itemRow);
+            }
+            if (e.target.classList.contains('production-material-subcategory')) {
+                const itemRow = e.target.closest('.item-row');
+                populateProductionMaterialDropdown(itemRow);
+            }
+        });
+        
+        // Simplified Category/Unit Management
+        document.getElementById('addCategoryBtn')?.addEventListener('click', () => {
+            const newName = document.getElementById('newCategory').value;
+            if (newName) {
+                const newId = 'cat' + (categories.length + 1) + Date.now();
+                categories.push({ id: newId, name: newName, subcategories: [] });
+                saveData();
+                populateCategoryDropdowns();
+                document.getElementById('newCategory').value = '';
+            }
+        });
+        
+        document.getElementById('addUnitBtn')?.addEventListener('click', () => {
+             const newUnit = document.getElementById('newUnit').value;
+             if (newUnit && !units.includes(newUnit)) {
+                units.push(newUnit);
+                saveData();
+                populateUnitDropdowns();
+                document.getElementById('newUnit').value = '';
+             }
+        });
+
+        // --- VENDOR MANAGEMENT ---
+
+        function populateVendorDropdown() {
+            vendorSelect.innerHTML = '<option value="">Select Vendor</option>';
+            vendors.forEach(vendor => {
+                vendorSelect.innerHTML += `<option value="${vendor.id}">${vendor.name}</option>`;
+            });
+        }
+        
+        function populateVendorTable() {
+            vendorTableBody.innerHTML = '';
+            if (vendors.length === 0) {
+                 vendorTableBody.innerHTML = `<tr><td colspan="6" style="text-align: center;">No vendors found.</td></tr>`;
+                 return;
+            }
+            vendors.forEach(vendor => {
+                const vendorPurchases = purchases.filter(p => p.vendorId === vendor.id);
+                const totalAmount = vendorPurchases.reduce((sum, p) => sum + p.grandTotal, 0);
+                vendorTableBody.innerHTML += `
+                    <tr>
+                        <td>${vendor.name}</td>
+                        <td>${vendor.phone}</td>
+                        <td>${vendor.email || 'N/A'}</td>
+                        <td>${vendorPurchases.length}</td>
+                        <td>₹${totalAmount.toFixed(2)}</td>
+                        <td class="action-buttons">
+                            <button class="action-btn btn-primary view-vendor" data-id="${vendor.id}">
+                                <i class="fas fa-eye"></i> History
+                            </button>
+                            <button class="action-btn btn-secondary edit-vendor" data-id="${vendor.id}">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                            <button class="action-btn btn-danger delete-vendor" data-id="${vendor.id}">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        addVendorBtn.addEventListener('click', () => {
+            currentVendorId = null;
+            vendorForm.reset();
+            document.getElementById('vendorId').value = '';
+            document.getElementById('vendorModalTitle').textContent = "Add New Vendor";
+            vendorModal.classList.add('active');
+        });
+        
+        vendorForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const vendorId = document.getElementById('vendorId').value;
+            const vendorData = {
+                id: vendorId || 'v' + Date.now(),
+                name: document.getElementById('vendorName').value,
+                phone: document.getElementById('vendorPhone').value,
+                email: document.getElementById('vendorEmail').value,
+                website: document.getElementById('vendorWebsite').value,
+                address: document.getElementById('vendorAddress').value
+            };
+
+            if (vendorId) {
+                // Update
+                vendors = vendors.map(v => v.id === vendorId ? vendorData : v);
+            } else {
+                // Add
+                vendors.push(vendorData);
+            }
+            
+            saveData();
+            populateVendorDropdown();
+            populateVendorTable();
+            vendorModal.classList.remove('active');
+        });
+        
+        vendorTableBody.addEventListener('click', e => {
+            const btn = e.target.closest('button');
+            if (!btn) return;
+            const id = btn.dataset.id;
+            
+            if (btn.classList.contains('edit-vendor')) {
+                const vendor = vendors.find(v => v.id === id);
+                if (vendor) {
+                    document.getElementById('vendorId').value = vendor.id;
+                    document.getElementById('vendorName').value = vendor.name;
+                    document.getElementById('vendorPhone').value = vendor.phone;
+                    document.getElementById('vendorEmail').value = vendor.email || '';
+                    document.getElementById('vendorWebsite').value = vendor.website || '';
+                    document.getElementById('vendorAddress').value = vendor.address || '';
+                    document.getElementById('vendorModalTitle').textContent = "Edit Vendor";
+                    vendorModal.classList.add('active');
+                }
+            } else if (btn.classList.contains('delete-vendor')) {
+                if (confirm('Are you sure you want to delete this vendor? This cannot be undone.')) {
+                    vendors = vendors.filter(v => v.id !== id);
+                    purchases = purchases.map(p => {
+                        if (p.vendorId === id) p.vendorId = null; // Disassociate
+                        return p;
+                    });
+                    saveData();
+                    populateVendorTable();
+                    populatePurchaseTable();
+                }
+            } else if (btn.classList.contains('view-vendor')) {
+                viewVendorHistory(id);
+            }
+        });
+        
+        // --- PURCHASE LOG & BILLS ---
+
+        function addPurchaseItemRow(item = {}) {
+            const row = document.createElement('div');
+            row.className = 'item-row';
+            row.dataset.itemId = item.id || 'new' + Date.now();
+            
+            row.innerHTML = `
+                <div>
+                    <label>Material Category</label>
+                    <div class="category-field">
+                        <select class="item-category" required>
+                            <!-- Populated by JS -->
+                        </select>
+                        <button type="button" class="btn btn-secondary manage-categories" style="padding: 5px 10px;">
+                            <i class="fas fa-cog"></i>
+                        </button>
+                    </div>
+                </div>
+                <div>
+                    <label>Material Subcategory</label>
+                    <select class="item-subcategory" required>
+                        <option value="">Select Subcategory</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Material Name</label>
+                    <input type="text" class="item-name" value="${item.name || ''}" required>
+                </div>
+                <div>
+                    <label>Total Price (₹)</label>
+                    <input type="number" class="item-price" step="0.01" value="${item.price || ''}" required>
+                </div>
+                <div>
+                    <label>Quantity</label>
+                    <input type="number" class="item-quantity" step="0.01" value="${item.quantity || ''}" required>
+                </div>
+                <div>
+                    <label>Unit</label>
+                    <div class="unit-field">
+                        <select class="item-unit" required>
+                           <!-- Populated by JS -->
+                        </select>
+                        <button type="button" class="btn btn-secondary manage-units" style="padding: 5px 10px;">
+                            <i class="fas fa-cog"></i>
+                        </button>
+                    </div>
+                </div>
+                <div>
+                    <label>Per Unit Price</label>
+                    <input type="text" class="unit-price" value="${item.unitPrice || '0.00'}" readonly>
+                </div>
+                <button type="button" class="remove-item">
+                    <i class="fas fa-trash"></i>
+                </button>
+            `;
+            
+            itemsContainer.appendChild(row);
+            
+            // Populate dropdowns and set values
+            const categoryDropdown = row.querySelector('.item-category');
+            const subDropdown = row.querySelector('.item-subcategory');
+            const unitDropdown = row.querySelector('.item-unit');
+            
+            populateCategoryDropdowns(item.category);
+            populateSubcategoryDropdowns(categoryDropdown, subDropdown, item.subcategory);
+            populateUnitDropdowns(item.unit);
+            
+            // Add listeners
+            row.querySelector('.item-price').addEventListener('input', updateItemPrices);
+            row.querySelector('.item-quantity').addEventListener('input', updateItemPrices);
+            row.querySelector('.remove-item').addEventListener('click', () => {
+                row.remove();
+                calculateGrandTotal();
+            });
+            row.querySelector('.manage-units').addEventListener('click', () => unitModal.classList.add('active'));
+            // Note: Category management is complex, simplified for this
+            
+            return row;
+        }
+        
+        function updateItemPrices(e) {
+            const row = e.target.closest('.item-row');
+            const price = parseFloat(row.querySelector('.item-price').value) || 0;
+            const quantity = parseFloat(row.querySelector('.item-quantity').value) || 0;
+            const unitPriceInput = row.querySelector('.unit-price');
+            
+            unitPriceInput.value = (quantity > 0) ? (price / quantity).toFixed(4) : '0.00';
+            calculateGrandTotal();
+        }
+        
+        function calculateGrandTotal() {
+            let itemsTotal = 0;
+            document.querySelectorAll('#itemsContainer .item-row').forEach(row => {
+                itemsTotal += parseFloat(row.querySelector('.item-price').value) || 0;
+            });
+            
+            const taxes = parseFloat(document.getElementById('taxes').value) || 0;
+            const shipping = parseFloat(document.getElementById('shipping').value) || 0;
+            const grandTotal = itemsTotal + taxes + shipping;
+            
+            document.getElementById('grandTotal').value = grandTotal.toFixed(2);
+        }
+        
+        // Add item button
+        addItemBtn.addEventListener('click', () => {
+            addPurchaseItemRow();
+            calculateGrandTotal();
+        });
+        
+        // Calculate grand total on tax/shipping change
+        document.getElementById('taxes').addEventListener('input', calculateGrandTotal);
+        document.getElementById('shipping').addEventListener('input', calculateGrandTotal);
+
+        // --- PURCHASE FORM SUBMIT ---
+        purchaseForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const purchaseId = document.getElementById('purchaseId').value || 'p' + Date.now();
+            const isEditing = !!document.getElementById('purchaseId').value;
+            let originalPurchase = null;
+            
+            if (isEditing) {
+                originalPurchase = purchases.find(p => p.id === purchaseId);
+            }
+            
+            const items = [];
+            document.querySelectorAll('#itemsContainer .item-row').forEach(row => {
+                const quantity = parseFloat(row.querySelector('.item-quantity').value);
+                const price = parseFloat(row.querySelector('.item-price').value);
+                items.push({
+                    id: row.dataset.itemId,
+                    category: row.querySelector('.item-category').value,
+                    subcategory: row.querySelector('.item-subcategory').value,
+                    name: row.querySelector('.item-name').value,
+                    price: price,
+                    quantity: quantity,
+                    unit: row.querySelector('.item-unit').value,
+                    unitPrice: (quantity > 0) ? (price / quantity) : 0
+                });
+            });
+
+            const purchaseData = {
+                id: purchaseId,
+                date: document.getElementById('purchaseDate').value,
+                vendorId: vendorSelect.value,
+                orderId: document.getElementById('orderId').value,
+                docLink: document.getElementById('docLink').value || '',
+                taxes: parseFloat(document.getElementById('taxes').value) || 0,
+                shipping: parseFloat(document.getElementById('shipping').value) || 0,
+                grandTotal: parseFloat(document.getElementById('grandTotal').value),
+                items: items
+            };
+            
+            // --- FIX 5 & 7: Update Inventory Logic ---
+            
+            // If editing, first revert the stock from the original purchase
+            if (isEditing && originalPurchase) {
+                originalPurchase.items.forEach(oldItem => {
+                    updateInventoryStock(oldItem, purchaseData, 'subtract');
+                });
+            }
+            
+            // Now, add the new/updated stock
+            purchaseData.items.forEach(newItem => {
+                updateInventoryStock(newItem, purchaseData, 'add');
+            });
+
+            if (isEditing) {
+                purchases = purchases.map(p => p.id === purchaseId ? purchaseData : p);
+            } else {
+                purchases.push(purchaseData);
+            }
+            
+            saveData();
+            filterPurchaseLog(); // Refresh table
+            populateInventoryView(); // Refresh inventory
+            filterMaterialLogs(); // Refresh material logs
+            
+            // Reset form
+            purchaseForm.reset();
+            document.getElementById('purchaseId').value = '';
+            itemsContainer.innerHTML = '';
+            addPurchaseItemRow();
+            document.getElementById('purchaseDate').valueAsDate = new Date();
+        });
+        
+        // --- PURCHASE LOG TABLE & FILTERS (FIX 2) ---
+
+        function populatePurchaseTable(filteredPurchases) {
+            purchaseTableBody.innerHTML = '';
+            const purchasesToDisplay = filteredPurchases || purchases;
+            
+            if (purchasesToDisplay.length === 0) {
+                 purchaseTableBody.innerHTML = `<tr><td colspan="7" style="text-align: center;">No purchases found.</td></tr>`;
+                 return;
+            }
+            
+            purchasesToDisplay.forEach(purchase => {
+                const itemNames = purchase.items.map(item => item.name).join(', ') || 'N/A';
+                purchaseTableBody.innerHTML += `
+                    <tr>
+                        <td>${formatDate(purchase.date)}</td>
+                        <td>${getVendorName(purchase.vendorId)}</td>
+                        <td>${purchase.orderId}</td>
+                        <td>${itemNames}</td>
+                        <td>₹${purchase.grandTotal.toFixed(2)}</td>
+                        <td>
+                            ${purchase.docLink ? 
+                                `<a href="${purchase.docLink}" target="_blank" class="doc-link">
+                                    <i class="fas fa-external-link-alt"></i> View
+                                </a>` : 
+                                'No Document'
+                            }
+                        </td>
+                        <td class="action-buttons">
+                            <button class="action-btn btn-primary view-purchase" data-id="${purchase.id}">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="action-btn btn-secondary edit-purchase" data-id="${purchase.id}">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="action-btn btn-danger delete-purchase" data-id="${purchase.id}">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+        
+        function filterPurchaseLog() {
+            let filtered = [...purchases];
+            const searchTerm = purchaseSearch.value.toLowerCase();
+            const dateValue = dateRange.value;
+            const sortValue = sortPurchase.value;
+            
+            // Date Filter
+            if (dateValue !== 'all') {
+                const now = new Date();
+                let startDate, endDate = new Date(now);
+                
+                switch (dateValue) {
+                    case 'today':
+                        startDate = new Date(now.setHours(0, 0, 0, 0));
+                        break;
+                    case 'week':
+                        startDate = new Date(now.setDate(now.getDate() - now.getDay()));
+                        startDate.setHours(0, 0, 0, 0);
+                        break;
+                    case 'month':
+                        startDate = new Date(now.getFullYear(), now.getMonth(), 1);
+                        break;
+                    case 'year':
+                        startDate = new Date(now.getFullYear(), 0, 1);
+                        break;
+                    case 'custom':
+                        startDate = new Date(document.getElementById('startDate').value);
+                        endDate = new Date(document.getElementById('endDate').value);
+                        // Adjust for full day
+                        startDate.setHours(0, 0, 0, 0);
+                        endDate.setHours(23, 59, 59, 999);
+                        break;
+                }
+                
+                if (startDate) {
+                    filtered = filtered.filter(p => {
+                        const pDate = new Date(p.date);
+                        return pDate >= startDate && pDate <= endDate;
+                    });
+                }
+            }
+            
+            // Search Filter
+            if (searchTerm) {
+                filtered = filtered.filter(p => {
+                    const vendorName = getVendorName(p.vendorId).toLowerCase();
+                    const hasMaterial = p.items.some(item => item.name.toLowerCase().includes(searchTerm));
+                    return (
+                        vendorName.includes(searchTerm) ||
+                        p.orderId.toLowerCase().includes(searchTerm) ||
+                        p.grandTotal.toString().includes(searchTerm) ||
+                        hasMaterial
+                    );
+                });
+            }
+            
+            // Sort
+            filtered.sort((a, b) => {
+                switch (sortValue) {
+                    case 'newest':
+                        return new Date(b.date) - new Date(a.date);
+                    case 'oldest':
+                        return new Date(a.date) - new Date(b.date);
+                    case 'low-high':
+                        return a.grandTotal - b.grandTotal;
+                    case 'high-low':
+                        return b.grandTotal - a.grandTotal;
+                    default:
+                        return 0;
+                }
+            });
+            
+            populatePurchaseTable(filtered);
+        }
+        
+        // Toggle Custom Date Range
+        function toggleCustomDate(rangeEl, customEl) {
+            customEl.style.display = (rangeEl.value === 'custom') ? 'block' : 'none';
+        }
+
+        // Purchase Log Listeners
+        purchaseSearch.addEventListener('input', filterPurchaseLog);
+        dateRange.addEventListener('change', () => {
+            toggleCustomDate(dateRange, customDateRange);
+            filterPurchaseLog();
+        });
+        sortPurchase.addEventListener('change', filterPurchaseLog);
+        startDate.addEventListener('change', filterPurchaseLog);
+        endDate.addEventListener('change', filterPurchaseLog);
+
+        // Purchase Log Actions
+        purchaseTableBody.addEventListener('click', e => {
+            const btn = e.target.closest('button');
+            if (!btn) return;
+            const id = btn.dataset.id;
+            
+            if (btn.classList.contains('view-purchase')) {
+                viewPurchaseBill(id);
+            } else if (btn.classList.contains('edit-purchase')) {
+                editPurchase(id);
+            } else if (btn.classList.contains('delete-purchase')) {
+                deletePurchase(id);
+            }
+        });
+        
+        function viewPurchaseBill(purchaseId) {
+            currentVendorHistoryId = null; // Reset history tracking
+            const purchase = purchases.find(p => p.id === purchaseId);
+            if (!purchase) return;
+            
+            renderBillModal(purchase);
+            billModal.classList.add('active');
+        }
+        
+        function renderBillModal(purchase) {
+             const vendor = vendors.find(v => v.id === purchase.vendorId) || { name: 'Unknown Vendor' };
+            
+            let itemsHtml = '';
+            purchase.items.forEach(item => {
+                const cat = categories.find(c => c.id === item.category)?.name || 'N/A';
+                itemsHtml += `
+                    <tr>
+                        <td>${item.name}</td>
+                        <td>${cat}</td>
+                        <td>${item.subcategory}</td>
+                        <td>${item.quantity} ${item.unit}</td>
+                        <td>₹${item.unitPrice.toFixed(2)}</td>
+                        <td>₹${item.price.toFixed(2)}</td>
+                    </tr>
+                `;
+            });
+            
+            const subtotal = purchase.items.reduce((sum, item) => sum + item.price, 0);
+            
+            document.getElementById('billModalContent').innerHTML = `
+                <div class="bill-template">
+                    <div class="bill-header"><h2>Purchase Bill</h2></div>
+                    <div class="bill-details">
+                        <div>
+                            <p><strong>Vendor:</strong> ${vendor.name}</p>
+                            <p><strong>Phone:</strong> ${vendor.phone || 'N/A'}</p>
+                        </div>
+                        <div>
+                            <p><strong>Order ID:</strong> ${purchase.orderId}</p>
+                            <p><strong>Date:</strong> ${formatDate(purchase.date)}</p>
+                        </div>
+                    </div>
+                    <table class="bill-items">
+                        <thead>
+                            <tr>
+                                <th>Material</th>
+                                <th>Category</th>
+                                <th>Subcategory</th>
+                                <th>Quantity</th>
+                                <th>Unit Price</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>${itemsHtml}</tbody>
+                    </table>
+                    <div class="bill-summary">
+                        <p><strong>Subtotal:</strong> ₹${subtotal.toFixed(2)}</p>
+                        <p><strong>Taxes:</strong> ₹${purchase.taxes.toFixed(2)}</p>
+                        <p><strong>Shipping:</strong> ₹${purchase.shipping.toFixed(2)}</p>
+                    </div>
+                    <div class="bill-total">
+                        <p>Grand Total: ₹${purchase.grandTotal.toFixed(2)}</p>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function editPurchase(purchaseId) {
+            const purchase = purchases.find(p => p.id === purchaseId);
+            if (!purchase) return;
+            
+            document.getElementById('purchaseId').value = purchase.id;
+            document.getElementById('purchaseDate').value = purchase.date;
+            document.getElementById('vendorSelect').value = purchase.vendorId;
+            document.getElementById('orderId').value = purchase.orderId;
+            document.getElementById('docLink').value = purchase.docLink;
+            document.getElementById('taxes').value = purchase.taxes;
+            document.getElementById('shipping').value = purchase.shipping;
+            document.getElementById('grandTotal').value = purchase.grandTotal.toFixed(2);
+            
+            itemsContainer.innerHTML = '';
+            purchase.items.forEach(item => {
+                addPurchaseItemRow(item);
+            });
+            
+            // Scroll to top and switch to purchase tab
+            window.scrollTo(0, 0);
+            tabBtns.forEach(btn => btn.classList.remove('active'));
+            tabContents.forEach(c => c.classList.remove('active'));
+            document.querySelector('[data-tab="purchase"]').classList.add('active');
+            document.getElementById('purchase').classList.add('active');
+        }
+
+        function deletePurchase(purchaseId) {
+            if (!confirm('Are you sure you want to delete this purchase? This will also remove the items from inventory.')) return;
+            
+            const purchase = purchases.find(p => p.id === purchaseId);
+            if (purchase) {
+                // Revert stock
+                purchase.items.forEach(item => {
+                    updateInventoryStock(item, purchase, 'subtract');
+                });
+            }
+            
+            purchases = purchases.filter(p => p.id !== purchaseId);
+            saveData();
+            filterPurchaseLog();
+            populateInventoryView();
+            filterMaterialLogs();
+        }
+
+        // --- VENDOR HISTORY (FIX 3 & 4) ---
+
+        function viewVendorHistory(vendorId) {
+            currentVendorHistoryId = vendorId; // Store for back button
+            const vendor = vendors.find(v => v.id === vendorId);
+            if (!vendor) return;
+
+            document.getElementById('vendorHistoryModal').querySelector('.modal-title').textContent = `${vendor.name} - Purchase History`;
+            
+            // Reset filters
+            vendorHistorySearch.value = '';
+            vendorHistoryDateRange.value = 'all';
+            vendorHistorySort.value = 'newest';
+            vendorHistoryCustomDateRange.style.display = 'none';
+
+            filterVendorHistory(vendorId); // Initial population
+            vendorHistoryModal.classList.add('active');
+        }
+        
+        function filterVendorHistory(vendorId) {
+            let filtered = purchases.filter(p => p.vendorId === vendorId);
+            const searchTerm = vendorHistorySearch.value.toLowerCase();
+            const dateValue = vendorHistoryDateRange.value;
+            const sortValue = vendorHistorySort.value;
+            
+            // Date Filter
+            if (dateValue !== 'all') {
+                const now = new Date();
+                let startDate, endDate = new Date(now);
+                
+                switch (dateValue) {
+                    case 'today':
+                        startDate = new Date(now.setHours(0, 0, 0, 0));
+                        break;
+                    case 'week':
+                        startDate = new Date(now.setDate(now.getDate() - now.getDay()));
+                        startDate.setHours(0, 0, 0, 0);
+                        break;
+                    case 'month':
+                        startDate = new Date(now.getFullYear(), now.getMonth(), 1);
+                        break;
+                    case 'year':
+                        startDate = new Date(now.getFullYear(), 0, 1);
+                        break;
+                    case 'custom':
+                        startDate = new Date(document.getElementById('vendorHistoryStartDate').value);
+                        endDate = new Date(document.getElementById('vendorHistoryEndDate').value);
+                        startDate.setHours(0, 0, 0, 0);
+                        endDate.setHours(23, 59, 59, 999);
+                        break;
+                }
+                
+                if (startDate) {
+                    filtered = filtered.filter(p => {
+                        const pDate = new Date(p.date);
+                        return pDate >= startDate && pDate <= endDate;
+                    });
+                }
+            }
+            
+            // Search Filter
+            if (searchTerm) {
+                filtered = filtered.filter(p => {
+                    const hasMaterial = p.items.some(item => item.name.toLowerCase().includes(searchTerm));
+                    return (
+                        p.orderId.toLowerCase().includes(searchTerm) ||
+                        hasMaterial
+                    );
+                });
+            }
+            
+            // Sort
+            filtered.sort((a, b) => {
+                switch (sortValue) {
+                    case 'newest':
+                        return new Date(b.date) - new Date(a.date);
+                    case 'oldest':
+                        return new Date(a.date) - new Date(b.date);
+                    case 'low-high':
+                        return a.grandTotal - b.grandTotal;
+                    case 'high-low':
+                        return b.grandTotal - a.grandTotal;
+                    default:
+                        return 0;
+                }
+            });
+            
+            // Populate Table
+            const historyContent = document.getElementById('vendorHistoryContent');
+            let html = '<div class="table-responsive"><table><thead><tr><th>Date</th><th>Order ID</th><th>Materials</th><th>Total</th><th>Actions</th></tr></thead><tbody>';
+            if (filtered.length === 0) {
+                html += '<tr><td colspan="5" style="text-align: center;">No history found.</td></tr>';
+            } else {
+                filtered.forEach(p => {
+                    const itemNames = p.items.map(item => item.name).join(', ') || 'N/A';
+                    html += `
+                        <tr>
+                            <td>${formatDate(p.date)}</td>
+                            <td>${p.orderId}</td>
+                            <td>${itemNames}</td>
+                            <td>₹${p.grandTotal.toFixed(2)}</td>
+                            <td class="action-buttons">
+                                <button class="action-btn btn-primary view-purchase-from-history" data-id="${p.id}">
+                                    <i class="fas fa-eye"></i> View Bill
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                });
+            }
+            html += '</tbody></table></div>';
+            historyContent.innerHTML = html;
+        }
+
+        // Vendor History Listeners
+        vendorHistorySearch.addEventListener('input', () => filterVendorHistory(currentVendorHistoryId));
+        vendorHistoryDateRange.addEventListener('change', () => {
+            toggleCustomDate(vendorHistoryDateRange, vendorHistoryCustomDateRange);
+            filterVendorHistory(currentVendorHistoryId);
+        });
+        vendorHistorySort.addEventListener('change', () => filterVendorHistory(currentVendorHistoryId));
+        vendorHistoryStartDate.addEventListener('change', () => filterVendorHistory(currentVendorHistoryId));
+        vendorHistoryEndDate.addEventListener('change', () => filterVendorHistory(currentVendorHistoryId));
+        
+        // FIX 4: Bill opening fix
+        document.getElementById('vendorHistoryContent').addEventListener('click', e => {
+            const btn = e.target.closest('.view-purchase-from-history');
+            if (btn) {
+                const purchaseId = btn.dataset.id;
+                // Hide history modal first
+                vendorHistoryModal.classList.remove('active');
+                // Then show bill modal
+                viewPurchaseBill(purchaseId);
+            }
+        });
+
+        // --- INVENTORY MANAGEMENT (FIX 5 & 7) ---
+        
+        /**
+         * FIX 5: Core logic to update the merged inventory.
+         * @param {object} item - The purchase item.
+         * @param {object} purchase - The parent purchase record.
+         * @param {string} action - 'add' or 'subtract'.
+         */
+        function updateInventoryStock(item, purchase, action) {
+            const unitPrice = (item.quantity > 0) ? (item.price / item.quantity).toFixed(4) : 0;
+            
+            // Find material by name, category, subcategory, vendor, unit, AND price
+            let material = rawMaterials.find(m => 
+                m.name.toLowerCase() === item.name.toLowerCase() &&
+                m.category === item.category &&
+                m.subcategory === item.subcategory &&
+                m.unit === item.unit &&
+                m.vendorId === purchase.vendorId &&
+                m.unitPrice.toFixed(4) === unitPrice
+            );
+            
+            const quantity = parseFloat(item.quantity);
+            const adjustmentQty = (action === 'add') ? quantity : -quantity;
+            
+            if (material) {
+                // Update existing material
+                material.totalQuantity += adjustmentQty;
+                material.balanceQuantity += adjustmentQty;
+                
+                // Add/Remove from purchaseLogs
+                if (action === 'add') {
+                    if (!material.purchaseLogs.some(log => log.purchaseId === purchase.id)) {
+                         material.purchaseLogs.push({
+                            purchaseId: purchase.id,
+                            orderId: purchase.orderId,
+                            date: purchase.date,
+                            quantity: quantity
+                        });
+                    }
+                } else {
+                    // On subtract, remove the log
+                    material.purchaseLogs = material.purchaseLogs.filter(log => log.purchaseId !== purchase.id);
+                }
+            } else if (action === 'add') {
+                // Create new material
+                material = {
+                    id: 'mat' + Date.now() + Math.random().toString(16).slice(2),
+                    name: item.name,
+                    category: item.category,
+                    subcategory: item.subcategory,
+                    unit: item.unit,
+                    vendorId: purchase.vendorId,
+                    unitPrice: parseFloat(unitPrice),
+                    totalQuantity: quantity,
+                    balanceQuantity: quantity,
+                    purchaseLogs: [{
+                        purchaseId: purchase.id,
+                        orderId: purchase.orderId,
+                        date: purchase.date,
+                        quantity: quantity
+                    }],
+                    adjustments: [] // For manual/production
+                };
+                rawMaterials.push(material);
+            }
+            
+            // Add to adjustments log
+            if (material) {
+                const adjReason = (action === 'add') ? 'purchase' : 'purchase_delete/edit';
+                const ref = (action === 'add') ? `Purchase: ${purchase.orderId}` : `Reversal: ${purchase.orderId}`;
+                addAdjustment(material, (action === 'add' ? quantity : 0), (action === 'subtract' ? quantity : 0), adjReason, ref);
+            }
+        }
+        
+        /**
+         * FIX 7: Core adjustment function.
+         */
+        function addAdjustment(material, stockIn, stockOut, reason, reference) {
+            if (!material.adjustments) material.adjustments = [];
+            
+            material.adjustments.push({
+                date: new Date().toISOString(),
+                stockIn: stockIn,
+                stockOut: stockOut,
+                reason: reason, // 'purchase', 'production', 'manual_add', 'manual_subtract', 'production_return'
+                reference: reference // PO-123, Prod: Candle (P-1001), 'Stock correction'
+            });
+            
+            // Sort by date to ensure correct balance calculation
+            material.adjustments.sort((a, b) => new Date(a.date) - new Date(b.date));
+        }
+
+        function populateInventoryView() {
+            inventoryContent.innerHTML = '';
+            
+            const searchTerm = inventorySearch.value.toLowerCase();
+            const catFilter = categoryFilter.value;
+            const subCatFilter = subcategoryFilter.value;
+            
+            // Filter materials (FIX 5: Hide zero-quantity)
+            let filteredMaterials = rawMaterials.filter(m => m.balanceQuantity > 0);
+            
+            if (catFilter && catFilter !== 'all') {
+                filteredMaterials = filteredMaterials.filter(m => m.category === catFilter);
+            }
+            if (subCatFilter && subCatFilter !== 'all') {
+                filteredMaterials = filteredMaterials.filter(m => m.subcategory === subCatFilter);
+            }
+            if (searchTerm) {
+                filteredMaterials = filteredMaterials.filter(m => 
+                    m.name.toLowerCase().includes(searchTerm) ||
+                    m.purchaseLogs.some(log => log.orderId.toLowerCase().includes(searchTerm))
+                );
+            }
+
+            // Group by category
+            const materialsByCategory = {};
+            filteredMaterials.forEach(material => {
+                const catName = categories.find(c => c.id === material.category)?.name || 'Uncategorized';
+                if (!materialsByCategory[catName]) {
+                    materialsByCategory[catName] = [];
+                }
+                materialsByCategory[catName].push(material);
+            });
+            
+            if (Object.keys(materialsByCategory).length === 0) {
+                inventoryContent.innerHTML = '<p style="text-align: center;">No materials found in inventory.</p>';
+                return;
+            }
+
+            Object.keys(materialsByCategory).sort().forEach(categoryName => {
+                const materials = materialsByCategory[categoryName];
+                
+                let categoryHtml = `
+                    <div class="category-section">
+                        <div class="category-header">
+                            <h3 class="category-title">${categoryName}</h3>
+                        </div>
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Material Name</th>
+                                        <th>Subcategory</th>
+                                        <th>Vendor</th> <!-- FIX 5 -->
+                                        <th>Order ID(s)</th> <!-- FIX 5 -->
+                                        <th>Balance Qty</th>
+                                        <th>Unit</th>
+                                        <th>Avg. Unit Cost</th>
+                                        <th>Total Value</th>
+                                        <th>Adjustment</th> <!-- FIX 7 -->
+                                        <th>Actions</th> <!-- FIX 7 -->
+                                    </tr>
+                                </thead>
+                                <tbody>
+                `;
+                
+                materials.forEach(material => {
+                    const vendorName = getVendorName(material.vendorId);
+                    const orderIds = material.purchaseLogs.map(log => log.orderId).join(', ');
+                    const totalValue = material.balanceQuantity * material.unitPrice;
+                    
+                    categoryHtml += `
+                        <tr>
+                            <td>${material.name}</td>
+                            <td>${material.subcategory}</td>
+                            <td>${vendorName}</td>
+                            <td>${orderIds}</td>
+                            <td>${material.balanceQuantity.toFixed(2)}</td>
+                            <td>${material.unit}</td>
+                            <td>₹${material.unitPrice.toFixed(2)}</td>
+                            <td>₹${totalValue.toFixed(2)}</td>
+                            <td> <!-- FIX 7: Adjustment Buttons -->
+                                <div class="adjustment-buttons">
+                                    <button class="action-btn adjustment-btn btn-success" data-id="${material.id}" data-type="add">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                    <button class="action-btn adjustment-btn btn-warning" data-id="${material.id}" data-type="subtract">
+                                        <i class="fas fa-minus"></i>
+                                    </button>
+                                </div>
+                            </td>
+                            <td> <!-- FIX 7: Stock Report Button -->
+                                <button class="action-btn btn-primary" onclick="openStockReport('${material.id}')">
+                                    <i class="fas fa-chart-bar"></i> Report
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                });
+                
+                categoryHtml += '</tbody></table></div></div>';
+                inventoryContent.innerHTML += categoryHtml;
+            });
+        }
+        
+        // --- MATERIAL LOGS (FIX 6) ---
+        
+        function filterMaterialLogs() {
+            // 1. Create flat list of all purchase items
+            let flatLogs = [];
+            purchases.forEach(p => {
+                p.items.forEach(item => {
+                    flatLogs.push({
+                        ...item,
+                        purchaseDate: p.date,
+                        vendorId: p.vendorId,
+                        orderId: p.orderId,
+                        totalCost: item.price
+                    });
+                });
+            });
+            
+            const searchTerm = materialLogSearch.value.toLowerCase();
+            const dateValue = materialLogDateRange.value;
+            const sortValue = materialLogSort.value;
+
+            // 2. Filter
+            if (dateValue !== 'all') {
+                const now = new Date();
+                let startDate, endDate = new Date(now);
+                switch (dateValue) {
+                    case 'today': startDate = new Date(now.setHours(0, 0, 0, 0)); break;
+                    case 'week': startDate = new Date(now.setDate(now.getDate() - now.getDay())); startDate.setHours(0, 0, 0, 0); break;
+                    case 'month': startDate = new Date(now.getFullYear(), now.getMonth(), 1); break;
+                    case 'year': startDate = new Date(now.getFullYear(), 0, 1); break;
+                    case 'custom':
+                        startDate = new Date(document.getElementById('materialLogStartDate').value);
+                        endDate = new Date(document.getElementById('materialLogEndDate').value);
+                        startDate.setHours(0, 0, 0, 0);
+                        endDate.setHours(23, 59, 59, 999);
+                        break;
+                }
+                if (startDate) {
+                    filtered = filtered.filter(p => {
+                        const pDate = new Date(p.purchaseDate);
+                        return pDate >= startDate && pDate <= endDate;
+                    });
+                }
+            }
+            
+            if (searchTerm) {
+                flatLogs = flatLogs.filter(log => 
+                    log.name.toLowerCase().includes(searchTerm) ||
+                    log.orderId.toLowerCase().includes(searchTerm) ||
+                    log.totalCost.toString().includes(searchTerm)
+                );
+            }
+            
+            // 3. Group by material (name, category, subcategory)
+            const groupedLogs = {};
+            flatLogs.forEach(log => {
+                const key = `${log.category}-${log.subcategory}-${log.name}`;
+                if (!groupedLogs[key]) {
+                    groupedLogs[key] = {
+                        name: log.name,
+                        category: categories.find(c => c.id === log.category)?.name || 'N/A',
+                        subcategory: log.subcategory,
+                        logs: [],
+                        totalQuantity: 0,
+                        totalValue: 0
+                    };
+                }
+                groupedLogs[key].logs.push(log);
+                groupedLogs[key].totalQuantity += log.quantity;
+                groupedLogs[key].totalValue += log.totalCost;
+            });
+            
+            let sortedGroups = Object.values(groupedLogs);
+            
+            // 4. Sort Groups
+            sortedGroups.sort((a, b) => {
+                switch (sortValue) {
+                    case 'low-high': return a.totalValue - b.totalValue;
+                    case 'high-low': return b.totalValue - a.totalValue;
+                    // Note: 'newest'/'oldest' would require finding max/min date in logs, complex. Sticking to category sort.
+                    default:
+                        if (a.category === b.category) {
+                            return a.subcategory.localeCompare(b.subcategory);
+                        }
+                        return a.category.localeCompare(b.category);
+                }
+            });
+
+            // 5. Render
+            materialLogContent.innerHTML = '';
+            let finalTotalExpense = 0;
+            
+            if (sortedGroups.length === 0) {
+                 materialLogContent.innerHTML = '<p style="text-align: center;">No material logs found for this filter.</p>';
+            }
+            
+            sortedGroups.forEach(group => {
+                let logDetailsHtml = '<div class="table-responsive"><table style="margin-top: 0;"><thead><tr><th>Date</th><th>Vendor</th><th>Order ID</th><th>Qty</th><th>Unit Cost</th><th>Total</th></tr></thead><tbody>';
+                group.logs.sort((a,b) => new Date(b.purchaseDate) - new Date(a.purchaseDate)); // Sort individual logs
+                
+                group.logs.forEach(log => {
+                    logDetailsHtml += `
+                        <tr>
+                            <td>${formatDate(log.purchaseDate)}</td>
+                            <td>${getVendorName(log.vendorId)}</td>
+                            <td>${log.orderId}</td>
+                            <td>${log.quantity.toFixed(2)} ${log.unit}</td>
+                            <td>₹${log.unitPrice.toFixed(2)}</td>
+                            <td>₹${log.totalCost.toFixed(2)}</td>
+                        </tr>
+                    `;
+                });
+                logDetailsHtml += '</tbody></table></div>';
+                
+                const avgCost = (group.totalQuantity > 0) ? (group.totalValue / group.totalQuantity) : 0;
+                finalTotalExpense += group.totalValue;
+
+                materialLogContent.innerHTML += `
+                    <div class="material-log-group">
+                        <div class="material-log-header">
+                            ${group.name} <span style="font-weight: normal; color: #ccc;">(${group.category} > ${group.subcategory})</span>
+                        </div>
+                        <div class="material-log-details">${logDetailsHtml}</div>
+                        <div class="material-log-summary">
+                            <div><strong>Total Purchased Qty:</strong> ${group.totalQuantity.toFixed(2)}</div>
+                            <div><strong>Average Unit Cost:</strong> ₹${avgCost.toFixed(2)}</div>
+                            <div><strong>Total Purchase Value:</strong> ₹${group.totalValue.toFixed(2)}</div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            totalMaterialExpense.textContent = `₹${finalTotalExpense.toFixed(2)}`;
+        }
+        
+        // Material Log Listeners
+        materialLogSearch.addEventListener('input', filterMaterialLogs);
+        materialLogDateRange.addEventListener('change', () => {
+            toggleCustomDate(materialLogDateRange, materialLogCustomDateRange);
+            filterMaterialLogs();
+        });
+        materialLogSort.addEventListener('change', filterMaterialLogs);
+        materialLogStartDate.addEventListener('change', filterMaterialLogs);
+        materialLogEndDate.addEventListener('change', filterMaterialLogs);
+        
+        // --- ADJUSTMENT & STOCK REPORT (FIX 7) ---
+        
+        inventoryContent.addEventListener('click', e => {
+            const btn = e.target.closest('.adjustment-btn');
+            if (!btn) return;
+            
+            const materialId = btn.dataset.id;
+            const type = btn.dataset.type;
+            const material = rawMaterials.find(m => m.id === materialId);
+            
+            if (material) {
+                currentEditingMaterialId = materialId;
+                document.getElementById('adjustmentMaterialName').textContent = `${material.name} (${material.subcategory})`;
+                document.getElementById('adjustmentType').value = (type === 'add') ? 'Manual Add' : 'Manual Subtract';
+                document.getElementById('adjustmentQuantity').value = '';
+                document.getElementById('adjustmentReason').value = '';
+                adjustmentModal.classList.add('active');
+            }
+        });
+        
+        adjustmentForm.addEventListener('submit', e => {
+            e.preventDefault();
+            
+            const material = rawMaterials.find(m => m.id === currentEditingMaterialId);
+            const quantity = parseFloat(document.getElementById('adjustmentQuantity').value);
+            const reason = document.getElementById('adjustmentReason').value;
+            const type = document.getElementById('adjustmentType').value;
+            
+            if (!material || !quantity || quantity <= 0 || !reason) {
+                alert('Please fill all fields.');
+                return;
+            }
+            
+            if (type === 'Manual Add') {
+                material.balanceQuantity += quantity;
+                addAdjustment(material, quantity, 0, 'manual_add', reason);
+            } else {
+                if (quantity > material.balanceQuantity) {
+                    alert('Cannot subtract more than available quantity.');
+                    return;
+                }
+                material.balanceQuantity -= quantity;
+                addAdjustment(material, 0, quantity, 'manual_subtract', reason);
+            }
+            
+            saveData();
+            populateInventoryView();
+            adjustmentModal.classList.remove('active');
+        });
+        
+        function openStockReport(materialId) {
+            const material = rawMaterials.find(m => m.id === materialId);
+            if (!material) return;
+            
+            document.getElementById('stockReportMaterialName').textContent = `${material.name} (${material.subcategory})`;
+            document.getElementById('stockReportReasonFilter').value = 'all';
+            
+            populateStockReportTable(material);
+            stockReportModal.classList.add('active');
+            
+            // Add listener for filter
+            document.getElementById('stockReportReasonFilter').onchange = () => populateStockReportTable(material);
+        }
+        
+        function populateStockReportTable(material) {
+            const filter = document.getElementById('stockReportReasonFilter').value;
+            const body = document.getElementById('stockReportTableBody');
+            body.innerHTML = '';
+            
+            let balance = 0;
+            const adjustments = material.adjustments.filter(adj => {
+                if (filter === 'all') return true;
+                return adj.reason === filter;
+            });
+            
+            if (adjustments.length === 0) {
+                 body.innerHTML = '<tr><td colspan="6" style="text-align: center;">No stock movements found for this filter.</td></tr>';
+                 return;
+            }
+
+            // Need to recalculate balance based on filtered data. This is tricky.
+            // Better to show all, and just filter view.
+            // Let's re-calculate balance for ALL items first
+            let runningBalance = 0;
+            const allAdjustments = material.adjustments.map(adj => {
+                runningBalance += adj.stockIn - adj.stockOut;
+                return {...adj, balance: runningBalance};
+            });
+            
+            // Now filter the mapped list
+            const filteredAdjustments = allAdjustments.filter(adj => {
+                 if (filter === 'all') return true;
+                 return adj.reason === filter || 
+                        (filter === 'purchase' && adj.reason.startsWith('purchase')) ||
+                        (filter === 'production' && adj.reason === 'production') ||
+                        (filter === 'production_return' && adj.reason === 'production_return') ||
+                        (filter === 'manual_add' && adj.reason === 'manual_add') ||
+                        (filter === 'manual_subtract' && adj.reason === 'manual_subtract');
+            });
+
+            filteredAdjustments.forEach(adj => {
+                body.innerHTML += `
+                    <tr>
+                        <td>${formatDate(adj.date)}</td>
+                        <td style="color: var(--success);">${adj.stockIn > 0 ? `+${adj.stockIn.toFixed(2)}` : ''}</td>
+                        <td style="color: var(--danger);">${adj.stockOut > 0 ? `-${adj.stockOut.toFixed(2)}` : ''}</td>
+                        <td>${adj.reason}</td>
+                        <td>${adj.reference}</td>
+                        <td>${adj.balance.toFixed(2)} ${material.unit}</td>
+                    </tr>
+                `;
+            });
+        }
+
+        // --- PRODUCTION LOGIC (FIX 8) ---
+        
+        function populateProductionTable(filteredProducts) {
+            productionTableBody.innerHTML = '';
+            const productsToDisplay = filteredProducts || products;
+            
+            if (productsToDisplay.length === 0) {
+                 productionTableBody.innerHTML = `<tr><td colspan="9" style="text-align: center;">No production records found.</td></tr>`;
+                 return;
+            }
+
+            productsToDisplay.forEach(product => {
+                const serials = product.serialNumbers.slice(0, 2).join(', ') + (product.serialNumbers.length > 2 ? '...' : '');
+                productionTableBody.innerHTML += `
+                    <tr>
+                        <td>${formatDate(product.productionDate)}</td>
+                        <td>${product.category}</td> <!-- FIX 8 -->
+                        <td>${product.productId}</td>
+                        <td>${product.name}</td>
+                        <td>₹${product.totalCost.toFixed(2)}</td>
+                        <td>${product.quantity}</td>
+                        <td>₹${product.perUnitCost.toFixed(2)}</td>
+                        <td>${serials}</td>
+                        <td class="action-buttons">
+                            <button class="action-btn btn-primary view-production" data-id="${product.id}">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="action-btn btn-secondary edit-production" data-id="${product.id}"> <!-- FIX 8 -->
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="action-btn btn-danger delete-production" data-id="${product.id}"> <!-- FIX 8 -->
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+        
+        function filterProductionLog() {
+            let filtered = [...products];
+            const searchTerm = productionSearch.value.toLowerCase();
+            const dateValue = productionDateRange.value;
+            const sortValue = sortProduction.value;
+
+            // Date Filter
+            if (dateValue !== 'all') {
+                const now = new Date();
+                let startDate, endDate = new Date(now);
+                
+                switch (dateValue) {
+                    case 'today': startDate = new Date(now.setHours(0, 0, 0, 0)); break;
+                    case 'week': startDate = new Date(now.setDate(now.getDate() - now.getDay())); startDate.setHours(0, 0, 0, 0); break;
+                    case 'month': startDate = new Date(now.getFullYear(), now.getMonth(), 1); break;
+                    case 'year': startDate = new Date(now.getFullYear(), 0, 1); break;
+                    case 'custom':
+                        startDate = new Date(document.getElementById('productionStartDate').value);
+                        endDate = new Date(document.getElementById('productionEndDate').value);
+                        startDate.setHours(0, 0, 0, 0);
+                        endDate.setHours(23, 59, 59, 999);
+                        break;
+                }
+                
+                if (startDate) {
+                    filtered = filtered.filter(p => {
+                        const pDate = new Date(p.productionDate);
+                        return pDate >= startDate && pDate <= endDate;
+                    });
+                }
+            }
+            
+            // Search Filter
+            if (searchTerm) {
+                filtered = filtered.filter(p => {
+                    const hasSerial = p.serialNumbers.some(sn => sn.toLowerCase().includes(searchTerm));
+                    return (
+                        p.name.toLowerCase().includes(searchTerm) ||
+                        p.productId.toLowerCase().includes(searchTerm) ||
+                        p.totalCost.toString().includes(searchTerm) ||
+                        p.quantity.toString().includes(searchTerm) ||
+                        hasSerial
+                    );
+                });
+            }
+            
+            // Sort
+            filtered.sort((a, b) => {
+                switch (sortValue) {
+                    case 'newest': return new Date(b.productionDate) - new Date(a.productionDate);
+                    case 'oldest': return new Date(a.productionDate) - new Date(b.productionDate);
+                    case 'cost-low-high': return a.totalCost - b.totalCost;
+                    case 'cost-high-low': return b.totalCost - a.totalCost;
+                    default: return 0;
+                }
+            });
+            
+            populateProductionTable(filtered);
+        }
+        
+        // Production Log Listeners
+        productionSearch.addEventListener('input', filterProductionLog);
+        productionDateRange.addEventListener('change', () => {
+            toggleCustomDate(productionDateRange, productionCustomDateRange);
+            filterProductionLog();
+        });
+        sortProduction.addEventListener('change', filterProductionLog);
+        productionStartDate.addEventListener('change', filterProductionLog);
+        productionEndDate.addEventListener('change', filterProductionLog);
+        
+        // Production Log Actions (FIX 8)
+        productionTableBody.addEventListener('click', e => {
+            const btn = e.target.closest('button');
+            if (!btn) return;
+            const id = btn.dataset.id;
+            
+            if (btn.classList.contains('view-production')) {
+                // ... (view logic)
+            } else if (btn.classList.contains('edit-production')) {
+                editProduction(id);
+            } else if (btn.classList.contains('delete-production')) {
+                deleteProduction(id);
+            }
+        });
+        
+        function deleteProduction(productionId) {
+            if (!confirm('Are you sure you want to delete this production? This will return the used materials to inventory.')) return;
+            
+            const prodIndex = products.findIndex(p => p.id === productionId);
+            if (prodIndex === -1) return;
+            
+            const product = products[prodIndex];
+            
+            // Return materials to inventory
+            product.materials.forEach(item => {
+                 const material = rawMaterials.find(m => m.id === item.materialId);
+                 if (material) {
+                     material.balanceQuantity += item.quantity;
+                     addAdjustment(material, item.quantity, 0, 'production_return', `Return from ${product.name} (${product.id})`);
+                 }
+            });
+            
+            products.splice(prodIndex, 1); // Remove product
+            
+            saveData();
+            filterProductionLog();
+            populateInventoryView();
+        }
+
+        // --- PRODUCTION FORM & SUBMIT ---
+        
+        createProductBtn.addEventListener('click', () => {
+            productForm.reset();
+            document.getElementById('editingProductionId').value = '';
+            document.getElementById('productModalTitle').textContent = "Create New Product";
+            document.getElementById('productionDate').valueAsDate = new Date();
+            productionMaterialsContainer.innerHTML = '';
+            addProductionMaterialRow();
+            productModal.classList.add('active');
+        });
+
+        addProductionMaterialBtn.addEventListener('click', () => {
+            addProductionMaterialRow();
+        });
+        
+        function addProductionMaterialRow(item = {}) {
+             const row = document.createElement('div');
+             row.className = 'item-row production-material-row';
+             row.dataset.materialId = item.materialId || ''; // Store the inventory ID
+             
+             row.innerHTML = `
+                <div>
+                    <label>Material Category</label>
+                    <select class="production-material-category" required>
+                        <!-- Populated by JS -->
+                    </select>
+                </div>
+                <div>
+                    <label>Material Subcategory</label>
+                    <select class="production-material-subcategory" required>
+                        <option value="">Select Subcategory</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Material</label>
+                    <select class="production-material" required>
+                        <option value="">Select Material</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Quantity Used</label>
+                    <input type="number" class="production-quantity" step="0.01" value="${item.quantity || ''}" required>
+                </div>
+                <div>
+                    <label>Unit Cost</label>
+                    <input type="text" class="production-unit-cost" value="${item.unitCost ? item.unitCost.toFixed(2) : '0.00'}" readonly>
+                </div>
+                <div>
+                    <label>Total Cost</label>
+                    <input type="text" class="production-total-cost" value="${item.totalCost ? item.totalCost.toFixed(2) : '0.00'}" readonly>
+                </div>
+                <button type="button" class="remove-production-material remove-item">
+                    <i class="fas fa-trash"></i>
+                </button>
+             `;
+             
+            productionMaterialsContainer.appendChild(row);
+             
+            const categoryDropdown = row.querySelector('.production-material-category');
+            const subDropdown = row.querySelector('.production-material-subcategory');
+            const materialDropdown = row.querySelector('.production-material');
+            
+            populateCategoryDropdowns(item.category);
+            populateSubcategoryDropdowns(categoryDropdown, subDropdown, item.subcategory);
+            populateProductionMaterialDropdown(row, item.materialId); // Pass ID to select
+            
+            row.querySelector('.production-material').addEventListener('change', (e) => {
+                 updateProductionCost(e.target.closest('.item-row'));
+            });
+            row.querySelector('.production-quantity').addEventListener('input', (e) => {
+                 updateProductionCost(e.target.closest('.item-row'));
+            });
+            row.querySelector('.remove-production-material').addEventListener('click', () => {
+                row.remove();
+                calculateTotalProductionCost();
+            });
+            
+            if(item.materialId) {
+                updateProductionCost(row);
+            }
+        }
+        
+        function populateProductionMaterialDropdown(row, selectedMaterialId = null) {
+            const cat = row.querySelector('.production-material-category').value;
+            const sub = row.querySelector('.production-material-subcategory').value;
+            const materialDropdown = row.querySelector('.production-material');
+            
+            materialDropdown.innerHTML = '<option value="">Select Material</option>';
+            
+            // Find materials that match
+            const materials = rawMaterials.filter(m => 
+                m.category === cat && 
+                m.subcategory === sub &&
+                m.balanceQuantity > 0
+            );
+            
+            // Group by name to show one entry per name
+            const materialGroups = {};
+            materials.forEach(m => {
+                if (!materialGroups[m.name]) {
+                    materialGroups[m.name] = {
+                        name: m.name,
+                        unit: m.unit,
+                        // Calculate weighted average cost
+                        avgCost: rawMaterials.filter(rm => rm.name === m.name && rm.category === cat && rm.subcategory === sub)
+                                     .reduce((acc, val) => acc + (val.balanceQuantity * val.unitPrice), 0) / 
+                                 rawMaterials.filter(rm => rm.name === m.name && rm.category === cat && rm.subcategory === sub)
+                                     .reduce((acc, val) => acc + val.balanceQuantity, 0),
+                        totalBalance: rawMaterials.filter(rm => rm.name === m.name && rm.category === cat && rm.subcategory === sub)
+                                     .reduce((acc, val) => acc + val.balanceQuantity, 0)
+                    };
+                }
+            });
+
+            Object.values(materialGroups).forEach(mGroup => {
+                // Use the ID of the *first* matching material as the reference
+                const refMaterial = materials.find(m => m.name === mGroup.name);
+                materialDropdown.innerHTML += `<option value="${refMaterial.id}" data-cost="${mGroup.avgCost}">${mGroup.name} (${mGroup.totalBalance.toFixed(2)} ${mGroup.unit} avail.)</option>`;
+            });
+            
+            if (selectedMaterialId) {
+                materialDropdown.value = selectedMaterialId;
+            }
+        }
+        
+        function updateProductionCost(row) {
+            const materialDropdown = row.querySelector('.production-material');
+            const selectedOption = materialDropdown.options[materialDropdown.selectedIndex];
+            
+            if (!selectedOption || !selectedOption.value) {
+                row.querySelector('.production-unit-cost').value = '0.00';
+                row.querySelector('.production-total-cost').value = '0.00';
+                calculateTotalProductionCost();
+                return;
+            }
+            
+            const materialId = selectedOption.value;
+            const material = rawMaterials.find(m => m.id === materialId);
+            const unitCost = parseFloat(selectedOption.dataset.cost);
+            const quantity = parseFloat(row.querySelector('.production-quantity').value) || 0;
+            const totalCost = unitCost * quantity;
+            
+            row.querySelector('.production-unit-cost').value = unitCost.toFixed(2);
+            row.querySelector('.production-total-cost').value = totalCost.toFixed(2);
+            row.dataset.materialId = materialId; // Store the ID on the row
+            
+            calculateTotalProductionCost();
+        }
+        
+        function calculateTotalProductionCost() {
+            let total = 0;
+            document.querySelectorAll('.production-material-row').forEach(row => {
+                total += parseFloat(row.querySelector('.production-total-cost').value) || 0;
+            });
+            totalProductionCost.value = total.toFixed(2);
+            
+            const qty = parseFloat(producedQuantity.value) || 0;
+            perUnitCost.value = (qty > 0) ? (total / qty).toFixed(2) : '0.00';
+        }
+
+        // Handle Product Form Submit (Create & Edit)
+        productForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const editingId = document.getElementById('editingProductionId').value;
+            const productionId = editingId || 'prod' + Date.now();
+            let originalProduction = null;
+            
+            const materials = [];
+            let stockError = false;
+            
+            document.querySelectorAll('.production-material-row').forEach(row => {
+                const materialId = row.dataset.materialId;
+                const material = rawMaterials.find(m => m.id === materialId);
+                const quantity = parseFloat(row.querySelector('.production-quantity').value);
+                
+                if (!material) {
+                    alert('Invalid material selected.');
+                    stockError = true;
+                    return;
+                }
+                
+                // Check stock
+                if (!editingId && quantity > material.balanceQuantity) {
+                     alert(`Not enough stock for ${material.name}. Available: ${material.balanceQuantity}`);
+                     stockError = true;
+                     return;
+                }
+                
+                materials.push({
+                    materialId: material.id,
+                    category: material.category,
+                    subcategory: material.subcategory,
+                    name: material.name,
+                    quantity: quantity,
+                    unitCost: parseFloat(row.querySelector('.production-unit-cost').value),
+                    totalCost: parseFloat(row.querySelector('.production-total-cost').value)
+                });
+            });
+            
+            if (stockError) return;
+
+            const productData = {
+                id: productionId,
+                productionDate: productionDate.value,
+                category: productCategory.value,
+                name: productName.value,
+                productId: productId.value || ('P-' + Date.now().toString().slice(-6)),
+                imageLink: productImage.value,
+                quantity: parseFloat(producedQuantity.value),
+                materials: materials,
+                totalCost: parseFloat(totalProductionCost.value),
+                perUnitCost: parseFloat(perUnitCost.value),
+                serialNumbers: [] // Implement serial generation if needed
+            };
+            
+            // --- FIX 8: Inventory Sync on Edit ---
+            if (editingId) {
+                originalProduction = products.find(p => p.id === editingId);
+                // 1. Return old materials to stock
+                originalProduction.materials.forEach(item => {
+                    const material = rawMaterials.find(m => m.id === item.materialId);
+                    if (material) {
+                        material.balanceQuantity += item.quantity;
+                        addAdjustment(material, item.quantity, 0, 'production_return', `Edit reversal: ${productData.name} (${productData.id})`);
+                    }
+                });
+            }
+            
+            // 2. Consume new materials from stock
+            productData.materials.forEach(item => {
+                const material = rawMaterials.find(m => m.id === item.materialId);
+                if (material) {
+                    if (item.quantity > material.balanceQuantity) {
+                        alert(`Error: Not enough ${material.name}. Required: ${item.quantity}, Available: ${material.balanceQuantity}`);
+                        stockError = true;
+                    }
+                    material.balanceQuantity -= item.quantity;
+                    addAdjustment(material, 0, item.quantity, 'production', `Used in: ${productData.name} (${productData.id})`);
+                }
+            });
+            
+            if (stockError) {
+                // Rollback the return
+                 if (editingId) {
+                    originalProduction.materials.forEach(item => {
+                        const material = rawMaterials.find(m => m.id === item.materialId);
+                        if (material) material.balanceQuantity -= item.quantity; // Take it back
+                    });
+                 }
+                return;
+            }
+
+            if (editingId) {
+                products = products.map(p => p.id === editingId ? productData : p);
+            } else {
+                products.push(productData);
+            }
+            
+            saveData();
+            filterProductionLog();
+            populateInventoryView();
+            productModal.classList.remove('active');
+        });
+        
+        function editProduction(productionId) {
+            const product = products.find(p => p.id === productionId);
+            if (!product) return;
+            
+            document.getElementById('editingProductionId').value = product.id;
+            document.getElementById('productModalTitle').textContent = "Edit Production Entry";
+            
+            productionDate.value = product.productionDate;
+            productCategory.value = product.category;
+            productName.value = product.name;
+            productId.value = product.productId;
+            productImage.value = product.imageLink;
+            producedQuantity.value = product.quantity;
+            
+            productionMaterialsContainer.innerHTML = '';
+            product.materials.forEach(item => {
+                addProductionMaterialRow(item);
+            });
+            
+            calculateTotalProductionCost();
+            productModal.classList.add('active');
+        }
+
+        // --- INITIALIZATION ---
+        
+        function init() {
+            document.getElementById('purchaseDate').valueAsDate = new Date();
+            document.getElementById('productionDate').valueAsDate = new Date();
+
+            populateVendorDropdown();
+            populateCategoryDropdowns();
+            populateUnitDropdowns();
+            populateProductCategoryDropdown();
+            
+            filterPurchaseLog();
+            populateVendorTable();
+            populateInventoryView();
+            filterMaterialLogs();
+            filterProductionLog();
+            
+            addPurchaseItemRow();
+            calculateGrandTotal();
+        }
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
+
+
